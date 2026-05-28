@@ -11,14 +11,16 @@ app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 
 // Declare any necessary variables or in-memory data structures here
-
+let workouts = [
+  { id: 1, name: 'Bench Press', sets: 4, reps: 8, weight: 80, date: '2026-05-28' }
+];
 
 // TASK: Define appropriate routes below
 // ---------------------------------------------------
 
 //Define a route to render the index page
 app.get('/', (req, res) => {
-    res.render('index');
+    res.render('workouts', { workouts });
 });
 
 // ---------------------------------------------------
