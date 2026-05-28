@@ -24,6 +24,18 @@ app.get('/', (req, res) => {
 });
 
 // ---------------------------------------------------
+// Route: Show the list of workouts
+app.get('/', (req, res) => {
+
+  const filteredWorkouts = workouts;
+
+  res.render('index', {
+    workouts: filteredWorkouts
+  });
+
+});
+
+
 
 // Start the server
 const PORT = process.env.PORT || 3000;
