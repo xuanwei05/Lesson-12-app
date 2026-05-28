@@ -34,7 +34,25 @@ app.get('/', (req, res) => {
   });
 
 });
+// GET /add -> Display add item form
+app.get('/add', (req, res) => {
+  res.render('add');
+});
 
+// POST /add -> Add new workout item to in-memory array
+app.post('/add', (req, res) => {
+  const { name, sets, reps, weight, date } = req.body;
+
+  workouts.push({
+    id: Date.now().toString(),
+    name: name || 'Untitled workout',
+    sets: sets || 0,
+    reps: reps || 0,
+    weight: weight || 0,
+  });
+
+  res.redirect('/list');
+});
 
 
 // Start the server
