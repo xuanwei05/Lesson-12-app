@@ -24,6 +24,7 @@
               <th>Reps</th>
               <th>Weight</th>
               <th>Date</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -35,6 +36,12 @@
                 <td><%= workout.reps %></td>
                 <td><%= workout.weight %></td>
                 <td><%= workout.date || 'N/A' %></td>
+                <td>
+                  <a href="/edit/<%= workout.id %>" class="btn btn-sm btn-primary me-1">Edit</a>
+                  <form action="/delete/<%= workout.id %>" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this workout?');">Delete</button>
+                  </form>
+                </td>
               </tr>
             <% }) %>
           </tbody>

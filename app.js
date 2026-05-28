@@ -53,6 +53,39 @@ app.post('/add', (req, res) => {
   res.redirect('/list');
 });
 
+// GET /edit/:id -> Show edit form for a workout
+app.get('/edit/:id', (req, res) => {
+  const workout = workouts.find(item => item.id.toString() === req.params.id);
+  if (!workout) {
+    return res.redirect('/');
+  }
+
+  res.render('edit', { workout });
+});
+
+// POST /edit/:id -> Save workout changes
+app.post('/edit/:id', (req, res) => {
+  const workout = workouts.find(item => item.id.toString() === req.params.id);
+  if (!workout) {
+    return res.redirect('/');
+  }
+
+  const { name, sets, reps, weight, date } = req.body;
+  workout.name = name || workout.name;
+  workout.sets = Number(sets) || 0;
+  workout.reps = Number(reps) || 0;
+  workout.weight = Number(weight) || 0;
+  workout.date = date || workout.date;
+
+  res.redirect('/');
+});
+
+// POST /delete/:id -> Remove a workout from the list
+app.post('/delete/:id', (req, res) => {
+  workouts = workouts.filter(item => item.id.toString() !== req.params.id);
+  res.redirect('/');
+});
+
 
 // Start the server
 const PORT = process.env.PORT || 3000;
