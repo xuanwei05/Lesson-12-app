@@ -8,13 +8,40 @@
     <title>My Simple Application</title>
 </head>
 <body>
-    <!-- Activity 4: Insert code here to include the header (found in the partials folder) to your page -->
     <%- include('partials/navbar') %>
 
-    <h1>Welcome to My Simple Application!</h1>
-    <p>
-        This is a simple application built with Node.js and EJS.    
-    </p>
-    <p>Do customise this App accordingly</p>
+    <div class="container py-4">
+      <h1>Workout Tracker</h1>
+      <p>This is a simple application built with Node.js and EJS.</p>
+
+      <% if (workouts && workouts.length) { %>
+        <table class="table table-striped mt-4">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Sets</th>
+              <th>Reps</th>
+              <th>Weight</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% workouts.forEach((workout, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= workout.name %></td>
+                <td><%= workout.sets %></td>
+                <td><%= workout.reps %></td>
+                <td><%= workout.weight %></td>
+                <td><%= workout.date || 'N/A' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <div class="alert alert-info mt-4">No workouts yet. Add one using the navigation menu.</div>
+      <% } %>
+    </div>
 </body>
 </html>

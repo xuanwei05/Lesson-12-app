@@ -18,22 +18,20 @@ let workouts = [
 // TASK: Define appropriate routes below
 // ---------------------------------------------------
 
-//Define a route to render the index page
+// GET / -> Show the list of workouts
 app.get('/', (req, res) => {
-    res.render('workouts', { workouts });
-});
-
-// ---------------------------------------------------
-// Route: Show the list of workouts
-app.get('/', (req, res) => {
-
-  const filteredWorkouts = workouts;
-
   res.render('index', {
-    workouts: filteredWorkouts
+    workouts
   });
-
 });
+
+// GET /list -> Show the list of workouts (same page as home)
+app.get('/list', (req, res) => {
+  res.render('index', {
+    workouts
+  });
+});
+
 // GET /add -> Display add item form
 app.get('/add', (req, res) => {
   res.render('add');
@@ -46,9 +44,10 @@ app.post('/add', (req, res) => {
   workouts.push({
     id: Date.now().toString(),
     name: name || 'Untitled workout',
-    sets: sets || 0,
-    reps: reps || 0,
-    weight: weight || 0,
+    sets: Number(sets) || 0,
+    reps: Number(reps) || 0,
+    weight: Number(weight) || 0,
+    date: date || new Date().toISOString().slice(0, 10)
   });
 
   res.redirect('/list');
